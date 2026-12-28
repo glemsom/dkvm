@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.7.48] - 2026-12-28
+
+### Changed
+
+- Updated Alpine Linux from 3.24.2 to 3.25.1.
+- Bump DKVM Manager to v0.2.8.
+
 ## [v0.7.47] - 2026-10-05
 
 ### Changed
