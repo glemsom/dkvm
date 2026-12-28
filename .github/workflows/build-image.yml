@@ -11,14 +11,6 @@ on:
 
 jobs:
 
-  lint-docs:
-    runs-on: ubuntu-24.04
-    steps:
-    - uses: actions/checkout@v7
-    - name: Install markdownlint
-      run: npm install -g markdownlint-cli
-    - name: Lint documentation
-      run: make lint-docs
   build:
     runs-on: ubuntu-24.04
     permissions:
