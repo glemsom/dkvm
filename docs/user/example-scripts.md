@@ -4,7 +4,7 @@ This document describes the two example scripts provided in the DKVM `examples/`
 directory. They are optional helpers — you do not need them for basic DKVM
 operation.
 
-> **Terminology**: See [CONTEXT.md](../../CONTEXT.md) for definitions of
+> **Terminology**: See [GLOSSARY.md](../../GLOSSARY.md) for definitions of
 > "DKVMDATA", "Guest", "Host", "lbu", and other project terms.
 
 ---
@@ -236,7 +236,7 @@ Die 0         | 0,1,2,3                       | 0             | PASS
 | GPU passthrough setup | [GPU Passthrough](gpu-passthrough.md) |
 | Architecture & design | [Architecture Overview](../contributor/architecture-overview.md) |
 | Build & develop | [Local Development](../contributor/local-dev.md) |
-| Project terminology | [CONTEXT](../../CONTEXT.md) |
+| Project terminology | [GLOSSARY](../../GLOSSARY.md) |
 
 ---
 

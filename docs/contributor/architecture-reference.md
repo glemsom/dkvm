@@ -71,7 +71,7 @@ flowchart TD
     TUI --> USER
 ```
 
-> **Terminology**: See [CONTEXT.md](../../CONTEXT.md) for the project's
+> **Terminology**: See [GLOSSARY.md](../../GLOSSARY.md) for the project's
 > ubiquitous language — what "DKVM", "DKVMDATA", "Guest", "Host", and
 > "DKVM Manager" mean in this codebase.
 

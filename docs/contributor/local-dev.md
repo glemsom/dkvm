@@ -4,7 +4,7 @@ This guide covers the day-to-day development workflow for iterating on DKVM
 changes. It assumes you have read the [Architecture Overview](architecture-overview.md)
 for build pipeline context.
 
-> **Terminology**: See [CONTEXT.md](../../CONTEXT.md) for definitions of
+> **Terminology**: See [GLOSSARY.md](../../GLOSSARY.md) for definitions of
 > "DKVMDATA", "Guest", "Host", "lbu", and other project terms.
 
 ---

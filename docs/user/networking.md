@@ -3,7 +3,7 @@
 DKVM provides three networking modes for different use cases. Bridge mode is
 the default and recommended for production use.
 
-> **Terminology**: See [CONTEXT.md](../../CONTEXT.md) for definitions of
+> **Terminology**: See [GLOSSARY.md](../../GLOSSARY.md) for definitions of
 > "DKVMDATA", "Guest", "Host", "lbu", and other project terms.
 
 ## Prerequisites
@@ -255,7 +255,7 @@ an isolated network segment:
 | Common problems | [Troubleshooting](troubleshooting.md) |
 | DKVMDATA layout | [Configuration Files](configuration-files.md) |
 | Architecture & design | [Architecture Overview](../contributor/architecture-overview.md) |
-| Project terminology | [CONTEXT](../../CONTEXT.md) |
+| Project terminology | [GLOSSARY](../../GLOSSARY.md) |
 
 ---
 

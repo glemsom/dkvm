@@ -6,7 +6,7 @@ If your issue is not covered here, check the logs (see
 [Getting Logs](#getting-logs)) and open a
 [GitHub issue](https://github.com/glemsom/dkvm/issues).
 
-> **Terminology**: See [CONTEXT.md](../../CONTEXT.md) for definitions of
+> **Terminology**: See [GLOSSARY.md](../../GLOSSARY.md) for definitions of
 > "DKVMDATA", "Guest", "Host", "lbu", and other project terms.
 
 ## Error Message Quick Reference
@@ -258,7 +258,7 @@ cat /var/log/messages   # General system messages
 | GPU passthrough setup | [GPU Passthrough](gpu-passthrough.md) |
 | DKVMDATA layout | [Configuration Files](configuration-files.md) |
 | Architecture & design | [Architecture Overview](../contributor/architecture-overview.md) |
-| Project terminology | [CONTEXT](../../CONTEXT.md) |
+| Project terminology | [GLOSSARY](../../GLOSSARY.md) |
 
 ---
 

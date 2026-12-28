@@ -84,7 +84,7 @@ required virtualization packages, and the **DKVM Manager** Golang TUI.
 
 | Document | Topic |
 | ---------- | ------- |
-| [CONTEXT](CONTEXT.md) | Project terminology and ubiquitous language (what "DKVM", "DKVMDATA", "Guest" mean). |
+| [GLOSSARY](GLOSSARY.md) | Project terminology and ubiquitous language (what "DKVM", "DKVMDATA", "Guest" mean). |
 | [Architecture Overview](docs/contributor/architecture-overview.md) | How DKVM works, design decisions, high-level architecture narrative. |
 | [Persistence Model](docs/user/configuration-files.md#persistence-model-summary) | How OS settings and VM data survive reboots. |
 

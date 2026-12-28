@@ -539,4 +539,4 @@ Failed to assign device "0000:26:00.0"
 | AMD 9000-series driver cycle | [Example Scripts](example-scripts.md#1-amd_9000_startstopsh)       |
 | Common problems              | [Troubleshooting](troubleshooting.md)                              |
 | Architecture & boot flow     | [Architecture Reference](../contributor/architecture-reference.md) |
-| DKVM terminology             | [CONTEXT](../../CONTEXT.md)                                        |
+| DKVM terminology             | [GLOSSARY](../../GLOSSARY.md)                                        |

@@ -73,7 +73,7 @@ Documentation follows the
 | Tutorials | New users starting out | `docs/user/` |
 | How-to Guides | Users solving specific problems | `docs/user/` |
 | Reference | Developers and advanced users | `docs/contributor/` |
-| Explanation | Users seeking deeper understanding | `docs/contributor/` and `CONTEXT.md` |
+| Explanation | Users seeking deeper understanding | `docs/contributor/` and `GLOSSARY.md` |
 
 See `.markdownlint.yaml` for the project's Markdown style rules.
 

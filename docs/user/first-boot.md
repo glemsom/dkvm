@@ -5,7 +5,7 @@ running your first virtual machine.
 
 If you run into problems, see the [Troubleshooting](troubleshooting.md) guide.
 
-> **Terminology**: See [CONTEXT.md](../../CONTEXT.md) for definitions of
+> **Terminology**: See [GLOSSARY.md](../../GLOSSARY.md) for definitions of
 > "DKVMDATA", "Guest", "Host", "lbu", and other project terms.
 
 ## Learning Objectives

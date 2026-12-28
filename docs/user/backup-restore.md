@@ -5,7 +5,7 @@ DKVM separates VM data from the boot USB. VM disk images, ISOs, TPM state, and
 VM configurations live on the `DKVMDATA` partition. This guide shows how to
 protect that data, recover it after a failure, and move it to another DKVM host.
 
-> **Terminology**: See [CONTEXT.md](../../CONTEXT.md) for definitions of
+> **Terminology**: See [GLOSSARY.md](../../GLOSSARY.md) for definitions of
 > "DKVMDATA", "Guest", "Host", "lbu", and other project terms.
 
 ## Prerequisites

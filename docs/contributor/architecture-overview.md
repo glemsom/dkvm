@@ -156,4 +156,4 @@ repository listings
 | Networking modes | [Networking](../user/networking.md) |
 | DKVMDATA layout | [Configuration Files](../user/configuration-files.md) |
 | Build & develop | [Local Development](local-dev.md) |
-| Project terminology | [CONTEXT](../../CONTEXT.md) |
+| Project terminology | [GLOSSARY](../../GLOSSARY.md) |
