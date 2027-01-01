@@ -260,10 +260,15 @@ flowchart LR
 When the DKVM host power button is pressed, an ACPI event triggers:
 
 ```bash
-echo '{ "execute": "qmp_capabilities" }' |
-  echo '{ "execute": "system_powerdown" }' |
+printf '%s\n' \
+  '{"execute": "qmp_capabilities"}' \
+  '{"execute": "system_powerdown"}' |
   timeout 5 nc localhost 4444
 ```
 
 This sends a graceful shutdown request to the running guest VM via the QMP
 socket. The host does not shut down until the guest responds.
+
+---
+
+*Last updated: 2027-01-01*

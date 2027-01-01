@@ -26,7 +26,7 @@ Run ShellCheck on all shell scripts:
 
 ```bash
 shellcheck scripts/*.sh examples/*.sh
-```text
+```
 
 ### Documentation
 
@@ -34,7 +34,7 @@ If you changed documentation, verify rendering with markdownlint:
 
 ```bash
 make lint-docs
-```text
+```
 
 ### Build verification
 
@@ -86,7 +86,7 @@ end of the file:
 ---
 
 *Last updated: YYYY-MM-DD*
-```text
+```
 
 When your PR modifies a documentation file, update the date in its footer to
 the current date. This helps readers assess how current the information is.
@@ -102,7 +102,7 @@ dependencies:
 
 ```bash
 make verify-deps
-```text
+```
 
 This checks for: `wget`, `expect`, `mkisofs`, `dd`, `xorriso`, `zip`,
 `qemu-system-x86_64`, `losetup`, `mount`, `sudo`, and `tar`.
@@ -111,7 +111,7 @@ On Debian/Ubuntu systems:
 
 ```bash
 sudo apt install wget expect xorriso zip qemu-system-x86 ovmf mtools
-```text
+```
 
 ### Go Toolchain
 
@@ -148,7 +148,7 @@ DKVM uses a Makefile-based build system.
 
 ```bash
 make build
-```text
+```
 
 This will:
 
@@ -166,7 +166,7 @@ Run the built image in QEMU:
 
 ```bash
 make run
-```text
+```
 
 This boots the image with 8 GB RAM, UEFI, and user-mode networking
 (SSH forwarded to `localhost:2222`).
@@ -237,7 +237,7 @@ This boots the image with 8 GB RAM, UEFI, and user-mode networking
 # ║
 # ║ DESCRIPTION: What this script does.
 # ╚═══════════════════════════════════════════════════════════════════════════════════╝
-```text
+```
 
 ### Markdown
 
@@ -256,8 +256,8 @@ DKVM Manager is a separate Go binary hosted at
 The Makefile pins a specific release tag:
 
 ```makefile
-DKVM_MANAGER_VERSION ?= v0.2.0
-```text
+DKVM_MANAGER_VERSION ?= v0.2.8
+```
 
 To update:
 
@@ -268,7 +268,7 @@ To update:
 
     ```
     ### Changed
-    - Updated DKVM Manager to v0.2.0.
+    - Updated DKVM Manager to v0.2.8.
     ```
 
 ---
@@ -301,11 +301,11 @@ and the project adheres to
 
 ### Changed
 - Updated DKVM Manager to v0.1.30.
-```text
+```
 
 If `## [Unreleased]` does not exist yet, create it at the top of the
 file, above the most recent release entry.
 
 ---
 
-*Last updated: 2026-06-23*
+*Last updated: 2027-01-01*

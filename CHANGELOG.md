@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Documentation cleanup: fixed code fences, broken links, stale references,
+  and formatting issues across the docs.
+
+### Removed
+
+- Removed `SECURITY.md`.
+
 ## [v0.7.48] - 2026-12-28
 
 ### Changed

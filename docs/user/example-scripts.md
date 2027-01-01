@@ -22,7 +22,6 @@ before `vfio-pci` can claim them. The script automates that sequence.
 - AMD 9000-series GPU with IOMMU enabled (`amd_iommu=on` on kernel cmdline)
 - `vfio-pci` kernel module loaded
 - DKVM system with PCI passthrough configured
-25:d05|
 
 ### Installation
 
@@ -60,7 +59,7 @@ Confirm the hooks are loaded:
 
 ```bash
 declare -f customVMStart customVMStop
-```text
+```
 
 This prints both function bodies if they are correctly registered. If you see
 `customVMStart: not found`, the script is not being sourced.
@@ -130,7 +129,7 @@ IP address on the bridge network:
 
 ```bash
 HOST_IP="192.168.50.21"
-```text
+```
 
 ### Usage
 
@@ -171,7 +170,7 @@ Guest vCPU    | Guest Core ID  | Guest Die  | Host Logical CPU | Host Core ID   
 1            | 0              | 0          | 5               | 0               | 32M        | 204
 2            | 1              | 0          | 6               | 1               | 32M        | 204
 3            | 1              | 0          | 7               | 1               | 32M        | 204
-```text
+```
 
 - **Guest vCPU** — virtual CPU ID inside the guest.
 - **Guest Core ID** — the core this vCPU belongs to (from guest topology).
@@ -191,7 +190,7 @@ Core 0        | vCPU 0      | 0             | 4               | PASS
 Core 0        | vCPU 1      | 0             | 5               | PASS
 Core 1        | vCPU 2      | 1             | 6               | PASS
 Core 1        | vCPU 3      | 1             | 7               | PASS
-```text
+```
 
 - **PASS** — all vCPUs in the same guest core map to the same host core.
   Pinning is correct.
@@ -204,7 +203,7 @@ Core 1        | vCPU 3      | 1             | 7               | PASS
 Guest Die ID  | Guest vCPUs                   | Host Die ID    | Status
 --------------|-------------------------------|---------------|---------
 Die 0         | 0,1,2,3                       | 0             | PASS
-```text
+```
 
 - **PASS** — all vCPUs on the same guest die map to the same host die.
 - **FAIL** — vCPUs on the same guest die map to different host dies.
@@ -240,4 +239,4 @@ Die 0         | 0,1,2,3                       | 0             | PASS
 
 ---
 
-*Last updated: 2026-06-23*
+*Last updated: 2027-01-01*

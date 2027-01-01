@@ -159,10 +159,9 @@ workflow
 
 - [Architecture Reference](architecture-reference.md) — full build pipeline,
   boot sequence, persistence model, component map
-  persistence model, component map
 - [CONTRIBUTING.md](CONTRIBUTING.md) — PR process, coding standards, changelog
   policy
 
 ---
 
-*Last updated: 2026-06-23*
+*Last updated: 2027-01-01*

@@ -141,8 +141,8 @@ passthrough.
 ## Repositories
 
 DKVM is split across three repositories. See
-[Project Repositories](../README.md#project-repositories) in the README for
-repository listings
+[Project Repositories](../../README.md#project-repositories) in the README for
+repository listings.
 
 ---
 
@@ -157,3 +157,7 @@ repository listings
 | DKVMDATA layout | [Configuration Files](../user/configuration-files.md) |
 | Build & develop | [Local Development](local-dev.md) |
 | Project terminology | [GLOSSARY](../../GLOSSARY.md) |
+
+---
+
+*Last updated: 2027-01-01*

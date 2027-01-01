@@ -15,12 +15,12 @@ If your issue is not covered here, check the logs (see
 | ----------------- | -------------- | ----------- |
 | `wrong fs type` when mounting | Partition is not ext4 | [DKVMDATA Not Mounting](#dkvmdata-not-mounting) |
 | `can't read superblock` | Corrupted partition or wrong device | [DKVMDATA Not Mounting](#dkvmdata-not-mounting) |
-| DKVM Manager shows "No data partition" | DKVMDATA label missing or not ext4 | [Setting Up DKVMDATA](first-boot.md#3-setting-up-dkvdata) |
+| DKVM Manager shows "No data partition" | DKVMDATA label missing or not ext4 | [Setting Up DKVMDATA](first-boot.md#3-setting-up-dkvmdata) |
 | VM fails to start / instant crash | Missing OVMF firmware | [VM Won't Boot](#vm-wont-boot) |
 | `Kernel driver in use: nvidia` or `amdgpu` | GPU not bound to vfio-pci | [GPU Passthrough](gpu-passthrough.md#3-bind-gpu-to-vfio-pci), [VM Won't Boot](#3-check-passthrough-device-ids) |
 | `Failed to assign device` in QEMU | IOMMU group not isolated | [GPU Passthrough](gpu-passthrough.md#2-check-iommu-groups), [VM Won't Boot](#3-check-passthrough-device-ids) |
-| Guest has no IP | DHCP failure in guest or bridge not up | [Networking](../user/networking.md#1-bridge-mode-default) |
-| Cannot SSH to DKVM host | Bridge not up or firewall blocking | [Networking](../user/networking.md#ssh-access-not-working) |
+| Guest has no IP | DHCP failure in guest or bridge not up | [Networking](networking.md#1-bridge-mode-default) |
+| Cannot SSH to DKVM host | Bridge not up or firewall blocking | [Networking](networking.md#ssh-access-not-working) |
 | DKVM Manager crashes on start | Corrupted config or missing binary | Rebuild image or reinstall DKVM Manager |
 | `lbu commit` fails | USB stick full or read-only | Free space on USB or check write-protect switch |
 
@@ -185,14 +185,16 @@ The DKVM host exposes a QEMU Machine Protocol (QMP) socket on **localhost:4444**
 when a VM is running. You can send QMP commands to inspect or control the VM:
 
 ```bash
-# Connect and enable capabilities
-echo '{ "execute": "qmp_capabilities" }' | nc localhost 4444
-
+# Each QMP connection must negotiate capabilities first.
 # Query VM status
-echo '{ "execute": "query-status" }' | nc localhost 4444
+printf '%s\n' \
+  '{"execute": "qmp_capabilities"}' \
+  '{"execute": "query-status"}' | nc localhost 4444
 
 # Send system powerdown
-echo '{ "execute": "system_powerdown" }' | nc localhost 4444
+printf '%s\n' \
+  '{"execute": "qmp_capabilities"}' \
+  '{"execute": "system_powerdown"}' | nc localhost 4444
 ```
 
 Use `query-status` to confirm whether the VM is running, paused, or stopped.
@@ -211,15 +213,17 @@ for detailed steps.
 When a VM is running, QMP is available on localhost:4444:
 
 ```bash
-echo '{ "execute": "qmp_capabilities" }' | nc localhost 4444
-echo '{ "execute": "query-status" }' | nc localhost 4444
+printf '%s\n' \
+  '{"execute": "qmp_capabilities"}' \
+  '{"execute": "query-status"}' | nc localhost 4444
 ```
 
 For QEMU event notifications, use:
 
 ```bash
-echo '{ "execute": "qmp_capabilities" }' | nc localhost 4444
-echo '{ "execute": "query-events" }' | nc localhost 4444
+printf '%s\n' \
+  '{"execute": "qmp_capabilities"}' \
+  '{"execute": "query-events"}' | nc localhost 4444
 ```
 
 ### Kernel Messages (dmesg)
@@ -262,4 +266,4 @@ cat /var/log/messages   # General system messages
 
 ---
 
-*Last updated: 2026-06-23*
+*Last updated: 2027-01-01*

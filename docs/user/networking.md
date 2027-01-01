@@ -13,7 +13,7 @@ Before configuring DKVM networking, ensure:
 - **DKVM is installed and booting** — follow the
   [First-Boot Walkthrough](first-boot.md) if you have not done so yet.
 - **A `DKVMDATA` partition is set up** — the DKVM Manager requires it to save
-  VM configurations. See [Setting Up DKVMDATA](first-boot.md#3-setting-up-dkvdata).
+  VM configurations. See [Setting Up DKVMDATA](first-boot.md#3-setting-up-dkvmdata).
 - **Physical network** — an Ethernet cable connected to the host and a router
   that provides DHCP leases on the LAN.
 - **Wireless note** — DKVM currently supports wired Ethernet only. Wi-Fi is not
@@ -28,8 +28,6 @@ The three networking modes serve different use cases:
 | Bridge (default) | ✅ Full LAN access | Yes | Production VMs needing full network presence |
 | User-mode (NAT) | ❌ Isolated behind host | No (QEMU built-in) | Quick testing, development, isolated guests |
 | Port forwarding | Via user-mode NAT only | Via user-mode NAT only | Exposing specific guest services (e.g., SSH) via hostfwd rules |
-
----
 
 ---
 
@@ -259,4 +257,4 @@ an isolated network segment:
 
 ---
 
-*Last updated: 2026-06-23*
+*Last updated: 2027-01-01*

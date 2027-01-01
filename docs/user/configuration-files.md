@@ -11,8 +11,6 @@ For OS-level persistence (Alpine `lbu` overlay), see the
 
 ---
 
-*Last updated: 2026-06-23*
-
 > **Terminology**: See [GLOSSARY.md](../../GLOSSARY.md) for definitions of
 > "DKVMDATA", "Guest", "Host", and other project terms.
 
@@ -38,7 +36,7 @@ this:
     "count": 4
   }
 }
-```text
+```
 
 > **Note**: This is an illustrative example. The actual configuration format is
 > managed internally by DKVM Manager and should not be edited by hand.
@@ -82,7 +80,7 @@ If you do not already have a partition with the correct label, create one:
 ```bash
 # Replace /dev/sdXY with your target partition (e.g., /dev/sda3)
 sudo mkfs.ext4 -L DKVMDATA /dev/sdXY
-```text
+```
 
 After formatting, reboot the system. The partition is automatically mounted at
 `/media/dkvmdata` by `/etc/local.d/dkvm_folder.start` during boot.
@@ -96,7 +94,7 @@ After formatting, reboot the system. The partition is automatically mounted at
 ```bash
 lsblk -f | grep DKVMDATA
 mount | grep dkvmdata
-```text
+```
 
 Both commands should show the partition mounted at `/media/dkvmdata`.
 
@@ -113,7 +111,7 @@ Once mounted, the DKVM Manager creates and manages the following structure under
 ├── iso/             # Guest OS installation ISOs
 ├── tpm/             # TPM state directories (one per VM, managed by swtpm)
 └── config/          # VM configuration files (managed by DKVM Manager)
-```text
+```
 
 ### `images/`
 
@@ -183,4 +181,4 @@ For full details on how persistence works across boot cycles, see the
 
 ---
 
-*Last updated: 2026-06-23*
+*Last updated: 2027-01-01*

@@ -73,6 +73,8 @@ required virtualization packages, and the **DKVM Manager** Golang TUI.
 | [Configuration Files](docs/user/configuration-files.md) | Understand the DKVMDATA partition layout and how VM configs are stored. |
 | [Backup, Restore & Migration](docs/user/backup-restore.md) | Back up VM data, restore after failure, and migrate VMs to another host. |
 
+### 📚 Reference — look things up
+
 | Document | What it describes |
 | ---------- | ------------------- |
 | [Architecture Reference](docs/contributor/architecture-reference.md) | Boot sequence details, build pipeline commands, persistence specifics, component map. |
@@ -96,7 +98,7 @@ Pre-built images are available in
 [GitHub Releases](https://github.com/glemsom/dkvm/releases).
 
 To build from source, see the
-[Local Development](docs/contributor/local-dev.md) guide
+[Local Development](docs/contributor/local-dev.md) guide.
 
 ---
 

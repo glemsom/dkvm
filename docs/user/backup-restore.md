@@ -39,8 +39,10 @@ VM from the command line:
 ps aux | grep qemu
 
 # Gracefully shut down a VM via QMP
-echo '{"execute":"qmp_capabilities"}{"execute":"system_powerdown"}' | nc localhost 4444
-```text
+printf '%s\n' \
+  '{"execute": "qmp_capabilities"}' \
+  '{"execute": "system_powerdown"}' | nc localhost 4444
+```
 
 Wait until all QEMU processes have exited before proceeding.
 
@@ -55,7 +57,7 @@ lsblk
 # Create a mount point and mount
 mkdir -p /mnt/backup
 mount /dev/sdb1 /mnt/backup
-```text
+```
 
 > If the external drive uses a filesystem not supported by the DKVM host (e.g.,
 > NTFS, exFAT), format it as ext4 first, or use a drive already formatted as
@@ -68,7 +70,7 @@ QCOW2 disk images:
 
 ```bash
 rsync -avh --sparse --progress /media/dkvmdata/ /mnt/backup/dkvmdata/
-```text
+```
 
 - **`-a`** — archive mode (preserves permissions, timestamps, symlinks).
 - **`-v`** — verbose output.
@@ -79,7 +81,7 @@ Alternatively, use `cp` for a simpler copy:
 
 ```bash
 cp -a /media/dkvmdata/ /mnt/backup/dkvmdata/
-```text
+```
 
 ### 1.4 Verify the Backup
 
@@ -87,7 +89,7 @@ Check that the backup contains all expected directories:
 
 ```bash
 ls -la /mnt/backup/dkvmdata/
-```text
+```
 
 Expected layout:
 
@@ -97,7 +99,7 @@ Expected layout:
 ├── images/          # VM disk images
 ├── iso/             # Guest OS ISOs
 └── tpm/             # swtpm state directories
-```text
+```
 
 Compare file counts or total sizes:
 
@@ -106,14 +108,14 @@ echo "Original:"
 du -sh /media/dkvmdata/
 echo "Backup:"
 du -sh /mnt/backup/dkvmdata/
-```text
+```
 
 ### 1.5 Unmount and Store
 
 ```bash
 sync
 umount /mnt/backup
-```text
+```
 
 Store the external drive in a safe location.
 
@@ -131,7 +133,7 @@ If the old partition is gone or unusable, create a new one:
 ```bash
 # Replace /dev/sdXY with your target partition (e.g., /dev/sda3)
 sudo mkfs.ext4 -L DKVMDATA /dev/sdXY
-```text
+```
 
 See [Setting Up DKVMDATA](first-boot.md#3-setting-up-dkvmdata) for details.
 
@@ -140,7 +142,7 @@ See [Setting Up DKVMDATA](first-boot.md#3-setting-up-dkvmdata) for details.
 ```bash
 # Mount the external drive containing your backup
 mount /dev/sdb1 /mnt/backup
-```text
+```
 
 ### 2.3 Copy Data Back
 
@@ -150,21 +152,21 @@ mount | grep dkvmdata
 
 # Restore the backup
 rsync -avh --sparse --progress /mnt/backup/dkvmdata/ /media/dkvmdata/
-```text
+```
 
 ### 2.4 Verify the Restore
 
 ```bash
 ls -la /media/dkvmdata/
 mount | grep dkvmdata
-```text
+```
 
 The directory structure should match the backup. Reboot the host to confirm
 DKVM Manager detects the restored VMs:
 
 ```bash
 reboot
-```text
+```
 
 After reboot, open the DKVM Manager TUI on tty1. Your VMs should appear in the
 VM list with their previous configurations.
@@ -249,7 +251,7 @@ lsblk
 
 # Create a full disk image
 sudo dd if=/dev/sdc of=/mnt/backup/dkvm-usb.img bs=4M status=progress && sync
-```text
+```
 
 > **Warning**: `dd` copies the entire device block-by-block, including unused
 > space. The resulting image is the same size as the USB drive. For a 16 GB
@@ -260,7 +262,7 @@ sudo dd if=/dev/sdc of=/mnt/backup/dkvm-usb.img bs=4M status=progress && sync
 ```bash
 # Write the image back to a USB stick (replace /dev/sdc with your device)
 sudo dd if=/mnt/backup/dkvm-usb.img of=/dev/sdc bs=4M status=progress && sync
-```text
+```
 
 ### When to Use Which Method
 
@@ -317,4 +319,4 @@ DKVM Manager configuration and re-apply it on a fresh install.
 
 ---
 
-*Last updated: 2026-06-23*
+*Last updated: 2027-01-01*
