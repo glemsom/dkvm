@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Documentation cleanup: fixed code fences, broken links, stale references,
   and formatting issues across the docs.
+- Clarified that guests on the bridge use DHCP by default but can also use a
+  static IP; removed "production VM" wording in favor of desktop use.
+- Documented `passthroughPCIDevices` and `.profile` in the DKVMDATA layout.
 
 ### Removed
 

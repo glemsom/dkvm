@@ -34,7 +34,8 @@ Before starting, make sure you have the following:
 - **Image-writing tool** — `dd` on Linux/macOS, or balenaEtcher / Rufus on
   Windows
 - **Basic BIOS/UEFI familiarity** — you need to select a boot device
-- **Network cable** — Wi-Fi is not supported for the production bridge setup
+- **Network cable** — wired Ethernet is required for the bridge setup; Wi-Fi
+  is not supported
 - **Time estimate** — ~15–30 minutes
 
 ## 1. Write USB
@@ -201,8 +202,8 @@ the guest:
 
 ### 5.3 Guest Networking
 
-The guest receives a LAN IP via DHCP on the `br0` bridge. Check the guest IP
-and try connecting:
+By default, the guest receives a LAN IP via DHCP on the `br0` bridge (a static
+IP works too). Check the guest IP and try connecting:
 
 ```bash
 # From another machine on the LAN
@@ -255,4 +256,4 @@ Run through these checks to confirm your DKVM setup is working:
 
 ---
 
-*Last updated: 2027-01-01*
+*Last updated: 2027-01-02*

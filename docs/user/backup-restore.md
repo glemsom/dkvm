@@ -95,10 +95,12 @@ Expected layout:
 
 ```text
 /mnt/backup/dkvmdata/
-├── config/          # VM configuration files
-├── images/          # VM disk images
-├── iso/             # Guest OS ISOs
-└── tpm/             # swtpm state directories
+├── config/               # VM configuration files
+├── images/               # VM disk images
+├── iso/                  # Guest OS ISOs
+├── tpm/                  # swtpm state directories
+├── passthroughPCIDevices # PCI passthrough device list
+└── .profile              # Optional shell hooks (if present)
 ```
 
 Compare file counts or total sizes:
@@ -319,4 +321,4 @@ DKVM Manager configuration and re-apply it on a fresh install.
 
 ---
 
-*Last updated: 2027-01-01*
+*Last updated: 2027-01-02*

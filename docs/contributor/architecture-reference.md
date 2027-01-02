@@ -198,6 +198,8 @@ the `lbu` overlay. It lives on a separate ext4 partition labeled `DKVMDATA`.
   - ISO files for guest OS installation
   - TPM state directories (per-VM, managed by `swtpm`)
   - VM configuration files (managed by DKVM Manager)
+  - `passthroughPCIDevices` (PCI devices bound to `vfio-pci`)
+  - `.profile` (optional shell hooks sourced by DKVM Manager)
 - **`nofail`** in fstab ensures the system boots even if the partition is
   missing (first-boot scenario).
 
@@ -271,4 +273,4 @@ socket. The host does not shut down until the guest responds.
 
 ---
 
-*Last updated: 2027-01-01*
+*Last updated: 2027-01-02*

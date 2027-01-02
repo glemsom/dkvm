@@ -61,7 +61,7 @@ sudo mkfs.ext4 -L DKVMDATA /dev/sdXY
 mount | grep dkvmdata
 ```
 
-Expected output: `/dev/sdXY on /media/dkvmdata type ext4 (rw,noatime,nofail...)`
+Expected output: `/dev/sdXY on /media/dkvmdata type ext4 (rw,...,nofail,...)`
 
 If not mounted, try mounting manually:
 
@@ -266,4 +266,4 @@ cat /var/log/messages   # General system messages
 
 ---
 
-*Last updated: 2027-01-01*
+*Last updated: 2027-01-02*

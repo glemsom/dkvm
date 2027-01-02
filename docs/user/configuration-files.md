@@ -107,10 +107,12 @@ Once mounted, the DKVM Manager creates and manages the following structure under
 
 ```text
 /media/dkvmdata/
-├── images/          # VM disk images (*.qcow2, *.raw)
-├── iso/             # Guest OS installation ISOs
-├── tpm/             # TPM state directories (one per VM, managed by swtpm)
-└── config/          # VM configuration files (managed by DKVM Manager)
+├── images/              # VM disk images (*.qcow2, *.raw)
+├── iso/                 # Guest OS installation ISOs
+├── tpm/                 # TPM state dirs (one per VM, managed by swtpm)
+├── config/              # VM configuration files (managed by DKVM Manager)
+├── passthroughPCIDevices # PCI IDs bound to vfio-pci (managed by DKVM Manager)
+└── .profile             # Optional shell hooks sourced by DKVM Manager
 ```
 
 ### `images/`
@@ -134,6 +136,18 @@ modify them manually.
 VM configuration files written and managed exclusively by DKVM Manager. Each VM
 has its own configuration that specifies CPU pinning, PCI passthrough devices,
 USB devices, memory allocation, disk paths, and other VM parameters.
+
+### `passthroughPCIDevices`
+
+The list of PCI device addresses selected for passthrough. DKVM Manager writes
+this file when you change PCI passthrough settings; it is used to bind the
+devices to `vfio-pci` at boot and by optional VM lifecycle scripts.
+
+### `.profile`
+
+Optional shell hooks sourced by DKVM Manager at startup. Used to register
+functions such as `customVMStart` and `customVMStop` (see
+[Example Scripts](example-scripts.md)).
 
 ---
 
@@ -181,4 +195,4 @@ For full details on how persistence works across boot cycles, see the
 
 ---
 
-*Last updated: 2027-01-01*
+*Last updated: 2027-01-02*

@@ -74,5 +74,6 @@ _Avoid_: QEMU monitor (use QMP)
 
 **br0**:
 The default Linux bridge on the DKVM host, bound to the physical Ethernet
-interface. Guest VMs attached to br0 receive LAN IPs via DHCP.
+interface. Guest VMs attached to br0 get LAN IPs — typically via DHCP, though
+static configuration also works.
 _Avoid_: Network bridge (use br0)

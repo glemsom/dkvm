@@ -25,8 +25,8 @@ required virtualization packages, and the **DKVM Manager** Golang TUI.
   overhead.
 - **TPM (swtpm)** – Virtual TPM 2.0 for guests requiring secure boot or
   BitLocker.
-- **Bridge Networking** – `br0` bridge with DHCP for seamless guest access to
-  the LAN.
+- **Bridge Networking** – `br0` bridge gives guests full LAN access; DHCP is
+  recommended for automatic guest addressing.
 - **QMP Guest Management** – QEMU Machine Protocol for scripted VM control and
   automation.
 - **ACPI Power Management** – Graceful guest shutdown, reboot, and power

@@ -91,9 +91,11 @@ profile or place it where DKVM Manager can load it (e.g., via
 
 ### What `customVMStop()` Does
 
-1. **Reads passthrough device list** from the system.
+1. **Reads passthrough device list** from `$configPassthroughPCIDevices` (set by
+   DKVM Manager).
 2. **Unbinds all passthrough devices** from `vfio-pci`.
-3. **Removes VFIO IDs** so the kernel can re-attach native drivers on next boot.
+3. **Removes the VFIO device IDs** so native drivers can claim the devices
+   again on the next boot.
 
 ### Important Notes
 
@@ -239,4 +241,4 @@ Die 0         | 0,1,2,3                       | 0             | PASS
 
 ---
 
-*Last updated: 2027-01-01*
+*Last updated: 2027-01-02*
