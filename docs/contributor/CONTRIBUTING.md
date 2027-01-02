@@ -256,7 +256,7 @@ DKVM Manager is a separate Go binary hosted at
 The Makefile pins a specific release tag:
 
 ```makefile
-DKVM_MANAGER_VERSION ?= v0.2.8
+DKVM_MANAGER_VERSION ?= v0.2.12
 ```
 
 To update:
@@ -268,7 +268,7 @@ To update:
 
     ```
     ### Changed
-    - Updated DKVM Manager to v0.2.8.
+    - Updated DKVM Manager to v0.2.12.
     ```
 
 ---

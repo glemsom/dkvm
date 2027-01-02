@@ -9,8 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.7.49] - 2027-01-02
+
 ### Changed
 
+- Updated DKVM QEMU from 11.0.5 to 11.1.4 with the latest DKVM patchset.
+- Bump DKVM Manager to v0.2.12.
 - Documentation cleanup: fixed code fences, broken links, stale references,
   and formatting issues across the docs.
 - Clarified that guests on the bridge use DHCP by default but can also use a

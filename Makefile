@@ -12,7 +12,7 @@
 # ║ Disk image size in megabytes
 # ║ Alpine Linux major and minor versions
 # ╚═══════════════════════════════════════════════════════════════════════════════════╝
-VERSION ?= v0.7.48
+VERSION ?= v0.7.49
 DISK_SIZE ?= 2048
 ALPINE_VERSION ?= 3.25
 ALPINE_MINOR ?= 1
@@ -21,7 +21,7 @@ ALPINE_MINOR ?= 1
 # ║ DKVM Manager Configuration
 # ║ Pinned tag for reproducible builds
 # ╚═══════════════════════════════════════════════════════════════════════════════════╝
-DKVM_MANAGER_VERSION ?= v0.2.8
+DKVM_MANAGER_VERSION ?= v0.2.12
 DKVM_MANAGER_URL ?= https://github.com/glemsom/dkvmmanager/releases/download/$(DKVM_MANAGER_VERSION)/dkvmmanager_$(DKVM_MANAGER_VERSION:v%=%)_linux_amd64.tar.gz
 DKVM_MANAGER_BIN := scripts/dkvmmanager
 
