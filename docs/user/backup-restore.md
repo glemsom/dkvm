@@ -95,13 +95,15 @@ Expected layout:
 
 ```text
 /mnt/backup/dkvmdata/
-├── config/               # VM configuration files
-├── images/               # VM disk images
-├── iso/                  # Guest OS ISOs
-├── tpm/                  # swtpm state directories
-├── passthroughPCIDevices # PCI passthrough device list
-└── .profile              # Optional shell hooks (if present)
+├── config/          # VM configuration files
+├── images/          # VM disk images
+├── iso/             # Guest OS ISOs
+└── tpm/             # swtpm state directories
 ```
+
+Any custom start/stop scripts you stored on DKVMDATA (for example under
+`/media/dkvmdata/scripts/`) are copied along with the rest of the partition.
+Re-select their paths in DKVM Manager after restoring if the paths changed.
 
 Compare file counts or total sizes:
 

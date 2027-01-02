@@ -170,9 +170,8 @@ Kernel driver in use: nvidia
 ### 3.2 Add PCI IDs to vfio-pci
 
 DKVM Manager does this automatically when you select a device in the **PCI
-Passthrough** menu and save. The IDs are written to
-`/media/dkvmdata/passthroughPCIDevices` and loaded via the
-`vfio-pci.ids=kernel parameter`.
+Passthrough** menu and save. The IDs are stored in the VM configuration and
+applied to the GRUB kernel command line as `vfio-pci.ids=...`.
 
 If you need to do it manually (for testing), add the vendor and device IDs to
 the kernel command line in GRUB:
@@ -543,4 +542,4 @@ Failed to assign device "0000:26:00.0"
 
 ---
 
-*Last updated: 2027-01-01*
+*Last updated: 2027-01-02*

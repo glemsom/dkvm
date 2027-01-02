@@ -25,60 +25,41 @@ before `vfio-pci` can claim them. The script automates that sequence.
 
 ### Installation
 
-Place the script so DKVM Manager loads it on startup:
-
 1. **Copy the script** to the DKVMDATA mount:
 
    ```bash
    cp examples/amd_9000_StartStop.sh /media/dkvmdata/amd_9000_StartStop.sh
    ```
 
-2. **Source it from DKVM Manager's `.profile`** — DKVM Manager sources
-   `/media/dkvmdata/.profile` at startup. Either:
-   - Create/edit `/media/dkvmdata/.profile` and add:
+2. **Configure it in DKVM Manager**:
+   - Open the **Configuration** tab and select **Edit Start/Stop Script**.
+   - Switch the mode toggle from **Builtin** to **Custom**.
+   - Set **Start Script** and **Stop Script** to
+     `/media/dkvmdata/amd_9000_StartStop.sh` (use **Browse** or type the
+     path).
+   - Save the configuration.
 
-     ```bash
-     source /media/dkvmdata/amd_9000_StartStop.sh
-     ```
+### How DKVM Manager Invokes the Script
 
-   - Or source from the host's root profile instead:
-
-     ```bash
-     echo "source /media/dkvmdata/amd_9000_StartStop.sh" >> /root/.profile
-     ```
-
-3. **Reload the profile** (or reboot):
-
-   ```bash
-   source /root/.profile
-   ```
-
-### Verification
-
-Confirm the hooks are loaded:
+In Custom mode, DKVM Manager runs the configured scripts as:
 
 ```bash
-declare -f customVMStart customVMStop
+/bin/bash <script> start <PCI-address>...
+/bin/bash <script> stop <PCI-address>...
 ```
 
-This prints both function bodies if they are correctly registered. If you see
-`customVMStart: not found`, the script is not being sourced.
+`$1` is `start` or `stop`; `$2` onward are the PCI addresses from the VM's
+passthrough configuration. The start script runs before QEMU launches, and a
+non-zero exit prevents the VM from starting. The stop script runs after QEMU
+exits; its failure is logged but does not block shutdown.
 
-### How DKVM Manager Integration Works
+The **Builtin** mode is sufficient for standard PCI passthrough binding. Use
+**Custom** mode when you need hardware-specific handling such as the AMD 9000
+driver cycle.
 
-DKVM Manager looks for two optional shell functions that you can define:
+### What `start` Does
 
-- `customVMStart()` — called **before** the VM starts
-- `customVMStop()` — called **after** the VM stops
-
-The `amd_9000_StartStop.sh` script provides both. Source it from your shell
-profile or place it where DKVM Manager can load it (e.g., via
-`/media/dkvmdata/`).
-
-### What `customVMStart()` Does
-
-1. **Reads passthrough device list** from `/media/dkvmdata/passthroughPCIDevices`
-   (set by DKVM Manager).
+1. **Reads the passthrough device addresses** from its command-line arguments.
 2. **Detects the VGA device** among the passthrough devices (class `0x03*`).
 3. **Protects iGPUs** — any VGA-class device not in the passthrough list gets a
    `driver_override` so `amdgpu` will not claim it.
@@ -89,13 +70,12 @@ profile or place it where DKVM Manager can load it (e.g., via
    - Unbind `amdgpu` from the VGA device
 7. **Binds all passthrough devices** to `vfio-pci`.
 
-### What `customVMStop()` Does
+### What `stop` Does
 
-1. **Reads passthrough device list** from `$configPassthroughPCIDevices` (set by
-   DKVM Manager).
-2. **Unbinds all passthrough devices** from `vfio-pci`.
-3. **Removes the VFIO device IDs** so native drivers can claim the devices
-   again on the next boot.
+1. **Unbinds all passthrough devices** from `vfio-pci`.
+2. **Removes the VFIO device IDs** so native drivers can claim the devices
+   again.
+3. **Releases iGPU protection overrides** set during start.
 
 ### Important Notes
 

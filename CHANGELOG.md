@@ -15,7 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and formatting issues across the docs.
 - Clarified that guests on the bridge use DHCP by default but can also use a
   static IP; removed "production VM" wording in favor of desktop use.
-- Documented `passthroughPCIDevices` and `.profile` in the DKVMDATA layout.
+- Corrected start/stop script documentation: scripts are selected in the
+  DKVM Manager TUI (Configuration → Edit Start/Stop Script → Custom) and
+  receive `start|stop` plus PCI addresses as arguments.
+- Updated `examples/amd_9000_StartStop.sh` to the argument-based custom
+  start/stop script interface.
 
 ### Removed
 
