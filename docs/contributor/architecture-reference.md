@@ -82,6 +82,9 @@ flowchart TD
 - **GRUB is configured** by `scripts/runme.sh` during build to inject IOMMU,
   VFIO, and microcode parameters. CPU microcode (AMD + Intel) is loaded before
   the kernel.
+- **IRQ balancing is one-shot**: `/etc/local.d/irqbalance.start` runs
+  `irqbalance --oneshot` at boot when `isolcpus=` is present on the kernel
+  command line, then exits. No `irqbalance` daemon runs in the background.
 - **DKVM Manager launches on tty1** via `/etc/inittab` with `respawn` flag so
   it restarts automatically if it exits.
 - **DKVMDATA is optional at boot.** The `nofail` option in fstab means the

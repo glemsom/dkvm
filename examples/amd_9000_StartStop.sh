@@ -11,6 +11,7 @@
 # ║             • Device-specific amdgpu driver loading/unloading for VGA devices
 # ║             • VFIO-PCI binding for passthrough devices
 # ║             • iGPU protection setup
+# ║             • One-shot IRQ rebalancing after device rebind
 # ╚═══════════════════════════════════════════════════════════════════════════════════╝
 
 set -e
@@ -87,6 +88,21 @@ bind_driver() {
 	if [ -e "/sys/bus/pci/drivers/${driver}/bind" ]; then
 		echo "Binding driver '$driver' to ${device}"
 		echo "${device}" >"/sys/bus/pci/drivers/${driver}/bind" 2>/dev/null || true
+	fi
+}
+
+# ╔═══════════════════════════════════════════════════════════════════════════════════╗
+# ║ DESCRIPTION: Rebalance IRQs once after binding/unbinding devices
+# ║              irqbalance restricts itself to non-isolated CPUs
+# ╚═══════════════════════════════════════════════════════════════════════════════════╝
+rebalance_irqs() {
+	if [ ! -x /usr/sbin/irqbalance ]; then
+		return 0
+	fi
+
+	if [ -n "$(cat /sys/devices/system/cpu/isolated 2>/dev/null)" ]; then
+		echo "Rebalancing IRQs across housekeeping CPUs"
+		/usr/sbin/irqbalance --oneshot || echo "Warning: irqbalance --oneshot failed" >&2
 	fi
 }
 
@@ -173,6 +189,8 @@ start_vm() {
 		fi
 	done
 
+	rebalance_irqs
+
 	echo "Custom AMD 9000 series passthrough script completed"
 }
 
@@ -205,6 +223,8 @@ stop_vm() {
 			echo "none" >"${pci_device}/driver_override" 2>/dev/null || true
 		fi
 	done
+
+	rebalance_irqs
 
 	echo "Custom AMD 9000 series stop script completed"
 }

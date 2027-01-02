@@ -58,7 +58,8 @@ When the DKVM host powers on, the following sequence occurs:
 3. **Alpine starts in diskless mode** — the root filesystem lives in a tmpfs in
    RAM.
 4. **The DKVMDATA partition is mounted** at `/media/dkvmdata` (if present).
-5. **OpenRC services start** — LVM, NTP, SSH, and local scripts.
+5. **OpenRC services start** — LVM, NTP, SSH, and local scripts, including a
+   one-shot `irqbalance` pass when CPUs are isolated.
 6. **DKVM Manager launches on tty1** — the TUI that manages VMs.
 7. **User configures and runs VMs** via the TUI.
 

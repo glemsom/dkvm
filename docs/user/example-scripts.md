@@ -69,6 +69,8 @@ driver cycle.
    - Bind `amdgpu` to the VGA device (initializes the card)
    - Unbind `amdgpu` from the VGA device
 7. **Binds all passthrough devices** to `vfio-pci`.
+8. **Runs `irqbalance --oneshot`** once, so IRQs created during the rebind are
+   balanced across the non-isolated housekeeping CPUs.
 
 ### What `stop` Does
 
@@ -76,9 +78,15 @@ driver cycle.
 2. **Removes the VFIO device IDs** so native drivers can claim the devices
    again.
 3. **Releases iGPU protection overrides** set during start.
+4. **Runs `irqbalance --oneshot`** once after the host drivers reallocate
+   their IRQs.
 
 ### Important Notes
 
+- The `irqbalance --oneshot` call only runs when isolated CPUs are configured
+  (`isolcpus=` on the kernel command line). `irqbalance` automatically excludes
+  those CPUs; the kernel command line remains responsible for hard IRQ
+  isolation.
 - The iGPU protection logic prevents the `amdgpu` driver from accidentally
   attaching to an integrated GPU that should remain available for the host.
 - The `sleep` calls in the script are timing heuristics — adjust if your

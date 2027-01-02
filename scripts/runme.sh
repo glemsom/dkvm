@@ -164,6 +164,19 @@ mount -a
 chmod +x /etc/local.d/dkvm_folder.start
 
 # ╔═══════════════════════════════════════════════════════════════════════════════════╗
+# ║ Configure one-shot IRQ balancing at boot
+# ╚═══════════════════════════════════════════════════════════════════════════════════╝
+cat >/etc/local.d/irqbalance.start <<'EOF'
+#!/bin/sh
+# Balance IRQs once at boot, only when CPUs are isolated for guests.
+# irqbalance reads /sys/devices/system/cpu/isolated and nohz_full itself.
+if grep -qE '(^|[[:space:]])isolcpus=' /proc/cmdline 2>/dev/null; then
+	exec /usr/sbin/irqbalance --oneshot
+fi
+EOF
+chmod +x /etc/local.d/irqbalance.start
+
+# ╔═══════════════════════════════════════════════════════════════════════════════════╗
 # ║ Install DKVM Manager and configure TTY1
 # ╚═══════════════════════════════════════════════════════════════════════════════════╝
 if [ -f /media/cdrom/dkvmmanager ]; then
